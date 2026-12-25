@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Inside Report BD</string>
+    <string name="brand_full_name">The Inside Report BD</string>
+    <string name="brand_alternate_name">TIR-BD</string>
+    <string name="editor_name">MD. Abdullah Ebnea Siddeq (Ashik)</string>
+    <string name="brand_portal_url">https://theinsidereportbd.netlify.app/</string>
+    <string name="brand_website_url">https://theinsidereportbd.blogspot.com</string>
+    <string name="brand_email">theinsidereportbd@gmail.com</string>
+    <string name="brand_youtube_url">https://youtube.com/@TheInsideReportBD</string>
+    <string name="brand_facebook_url">https://facebook.com/share/1C5peTbe6e</string>
+    <string name="cd_brand_logo">The Inside Report BD Logo</string>
+    <string name="cd_brand_cover">The Inside Report BD official editorial info card</string>
+    <string name="cd_led_standby">The Inside Report BD official info card</string>
+    <string name="cd_reader_tools">Reader tools and settings</string>
+    <string name="cd_language_toggle">Toggle language between Bangla and English</string>
+    <string name="cd_add_draft">Add custom draft or RSS feed</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_copy_link">Copy link</string>
+    <string name="cd_open_external">Open in browser</string>
+    <string name="cd_photocard_preview">Generated photocard preview</string>
+    <string name="cd_sync_now">Sync hot news now</string>
+    <string name="cd_clear_date">Clear date filter</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_settings">Configure RSS and stream URL</string>
+</resources>

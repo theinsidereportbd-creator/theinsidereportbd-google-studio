@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Inside Report BD — Evidence-Based Investigative Reporting, Hot News Draft Hub & Media Directory" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Inside Report BD" />
+  <meta property="og:title" content="The Inside Report BD — সত্য-ন্যায়-সচ্ছতা-জনস্বার্থ" />
+  <meta property="og:description" content="Evidence-Based Investigative Reporting • Human-First Editorial Desk & Hot News Hub" />
+  <meta property="og:image" content="https://theinsidereportbd.netlify.app/file_000000001aa08208a80c14999e35f1f4.jpg" />
+  <meta property="og:url" content="https://theinsidereportbd.netlify.app/" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Inside Report BD" />
+  <meta name="twitter:description" content="Truth · Justice · Transparency · Public Interest" />
+  <meta name="twitter:image" content="https://theinsidereportbd.netlify.app/file_000000001aa08208a80c14999e35f1f4.jpg" />
+
+  <title>The Inside Report BD — Editorial & Hot News Hub</title>
+  <style>
+    :root {
+      --navy-950: #050e1f;
+      --navy-900: #091833;
+      --navy-800: #0f264f;
+      --gold-500: #d4af37;
+      --gold-300: #f3d576;
+      --text-main: #f4f6fa;
+      --text-muted: #b8c5dc;
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --font-scale: 1;
+    }
+
+    body.high-contrast {
+      --navy-950: #02050b;
+      --navy-900: #040b18;
+      --navy-800: #07152e;
+      --text-main: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif;
+      font-size: calc(15px * var(--font-scale));
+      background: radial-gradient(circle at top, var(--navy-800), var(--navy-950) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .top-strip {
+      background: var(--navy-950);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 8px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--gold-300);
+    }
+    .reader-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tool-btn {
+      background: var(--navy-900);
+      color: var(--gold-300);
+      border: 1px solid var(--border-gold);
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .tool-btn:hover, .tool-btn.active { background: var(--gold-500); color: var(--navy-950); font-weight: 700; }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-900), #061124);
+      border-bottom: 2px solid var(--gold-500);
+      padding: 16px 18px;
+    }
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      border: 2px solid var(--gold-500);
+      object-fit: cover;
+      background: var(--navy-950);
+    }
+    .brand h1 { margin: 0; font-size: 22px; color: var(--gold-300); }
+    .brand .tag { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .editor-box {
+      text-align: right;
+      border-left: 2px solid var(--gold-500);
+      padding-left: 12px;
+      font-size: 13px;
+    }
+    .editor-box strong { color: var(--gold-300); display: block; }
+
+    .ticker-wrap, .led-section, nav, .container {
+      max-width: 1260px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+    .ticker-wrap { margin-top: 14px; }
+    .ticker-box {
+      display: flex;
+      align-items: stretch;
+      background: var(--navy-900);
+      border: 1px solid var(--gold-500);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .ticker-label {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-300));
+      color: var(--navy-950);
+      font-weight: 800;
+      padding: 10px 14px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .ticker-marquee { flex: 1; overflow: hidden; display: flex; align-items: center; padding: 0 12px; font-size: 14px; }
+    .ticker-track { display: inline-block; white-space: nowrap; animation: tickerMove 28s linear infinite; }
+    .ticker-box:hover .ticker-track { animation-play-state: paused; }
+    @keyframes tickerMove { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+
+    .led-section { margin-top: 14px; }
+    .led-frame {
+      background: #030914;
+      border: 2px solid var(--gold-500);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .led-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .led-title { display: flex; align-items: center; gap: 8px; color: var(--gold-300); font-weight: 700; }
+    .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+    .led-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    select, input, textarea, .action-btn, .ghost-btn {
+      background: var(--navy-900);
+      color: var(--text-main);
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+    .action-btn { background: linear-gradient(135deg, var(--gold-500), var(--gold-300)); color: var(--navy-950); font-weight: 700; cursor: pointer; }
+    .ghost-btn { cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    .led-screen { width: 100%; aspect-ratio: 16 / 9; max-height: 480px; background: #02060d; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 8px; overflow: hidden; }
+    .led-screen iframe { width: 100%; height: 100%; border: 0; }
+    .led-placeholder { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; color: var(--text-muted); gap: 8px; }
+    .led-placeholder strong { color: var(--gold-300); font-size: 18px; }
+
+    nav { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-btn { background: var(--navy-900); color: var(--text-main); border: 1px solid var(--border-gold); padding: 8px 13px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .nav-btn.active, .nav-btn:hover { background: var(--gold-500); color: var(--navy-950); font-weight: 700; }
+
+    .container { margin-top: 16px; margin-bottom: 36px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .status-pill { background: rgba(9, 24, 51, 0.95); border: 1px solid var(--border-gold); color: var(--gold-300); padding: 9px 12px; border-radius: 6px; font-size: 13px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .panel { background: rgba(9, 24, 51, 0.92); border: 1px solid var(--border-gold); border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+    .panel-title { margin: 0 0 12px; font-size: 17px; color: var(--gold-300); border-bottom: 1px solid var(--border-gold); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    .tabs { display: flex; gap: 6px; }
+    .tab-btn { background: var(--navy-950); color: var(--text-muted); border: 1px solid var(--border-gold); border-radius: 5px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+    .tab-btn.active { background: var(--gold-500); color: var(--navy-950); font-weight: 700; }
+
+    .draft-list { display: grid; gap: 10px; }
+    .draft-card { background: var(--navy-900); border: 1px solid var(--border-gold); border-left: 4px solid var(--gold-500); border-radius: 8px; padding: 12px 14px; }
+    .draft-card a { color: var(--gold-300); text-decoration: none; font-weight: 700; }
+    .share-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .mini-btn { background: transparent; color: var(--gold-300); border: 1px solid var(--border-gold); border-radius: 5px; padding: 5px 9px; font-size: 12px; cursor: pointer; text-decoration: none; }
+    .mini-btn:hover { background: var(--gold-500); color: var(--navy-950); font-weight: 700; }
+
+    .badge { display: inline-block; background: rgba(212, 175, 55, 0.18); color: var(--gold-300); border: 1px solid var(--border-gold); font-size: 11px; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px; }
+
+    .sources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .source-card { background: var(--navy-900); border: 1px solid var(--border-gold); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+
+    canvas#photocardCanvas { width: 100%; max-width: 640px; border: 1px solid var(--border-gold); border-radius: 8px; display: block; margin-top: 10px; background: var(--navy-950); }
+
+    footer { background: var(--navy-950); border-top: 2px solid var(--gold-500); padding: 20px 18px; font-size: 13px; color: var(--text-muted); }
+    .footer-inner { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+    footer a { color: var(--gold-300); text-decoration: none; }
+
+    @media print {
+      .top-strip, .led-section, nav, .controls, .share-row, .mini-btn, .photocard-panel { display: none !important; }
+      body { background: #fff; color: #000; }
+      .panel, .draft-card { background: #fff; color: #000; border-color: #333; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div id="sloganText">সত্য-ন্যায়-সচ্ছতা-জনস্বার্থ | TRUTH · JUSTICE · TRANSPARENCY · PUBLIC INTEREST</div>
+    <div class="reader-tools">
+      <button class="tool-btn" id="langBnBtn" onclick="setLang('bn')">বাংলা</button>
+      <button class="tool-btn" id="langEnBtn" onclick="setLang('en')">English</button>
+      <button class="tool-btn" onclick="changeFont(-0.08)">A-</button>
+      <button class="tool-btn" onclick="changeFont(0.08)">A+</button>
+      <button class="tool-btn" id="contrastBtn" onclick="document.body.classList.toggle('high-contrast')">কনট্রাস্ট</button>
+      <button class="tool-btn" id="printBtn" onclick="window.print()">প্রিন্ট / PDF</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="file_000000001aa08208a80c14999e35f1f4.jpg" alt="The Inside Report BD Logo" />
+        <div>
+          <h1>The Inside Report BD</h1>
+          <div class="tag" id="headerTag">Evidence-Based Investigative Reporting • Human-in-the-Loop Desk</div>
+        </div>
+      </div>
+      <div class="editor-box">
+        <strong>Md Abdullah Ebnea Siddeq (Ashik)</strong>
+        <span id="editorRole">Founder &amp; Editor-in-Chief</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker-wrap">
+    <div class="ticker-box">
+      <div class="ticker-label" id="tickerLabel">⚡ ব্রেকিং টিক</div>
+      <div class="ticker-marquee">
+        <div id="tickerTrack" class="ticker-track"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="led-section">
+    <div class="led-frame">
+      <div class="led-controls">
+        <div class="led-title">
+          <span class="live-dot"></span>
+          <span id="activeChannelTitle">LED স্ক্রিন</span>
+        </div>
+        <div class="led-toolbar">
+          <select id="channelSelect" aria-label="Channel Selector"></select>
+          <input id="customStreamInput" type="text" placeholder="YouTube Live/Embed লিংক..." style="width:205px;" />
+          <button class="action-btn" id="applyStreamBtn" onclick="applyCustomStream()">স্ক্রিনে বসান</button>
+          <a id="externalChannelLink" class="ghost-btn" href="#" target="_blank" rel="noopener">বাইরে খুলুন</a>
+        </div>
+      </div>
+      <div id="ledScreen" class="led-screen"></div>
+    </div>
+  </section>
+
+  <nav id="catNav">
+    <button class="nav-btn active" data-cat="all"></button>
+    <button class="nav-btn" data-cat="national"></button>
+    <button class="nav-btn" data-cat="politics"></button>
+    <button class="nav-btn" data-cat="intl"></button>
+    <button class="nav-btn" data-cat="economy"></button>
+    <button class="nav-btn" data-cat="sports"></button>
+    <button class="nav-btn" data-cat="entertainment"></button>
+    <button class="nav-btn" data-cat="tech"></button>
+    <button class="nav-btn" data-cat="opinion"></button>
+    <button class="nav-btn" data-cat="district"></button>
+    <button class="nav-btn" data-cat="tv-news"></button>
+    <button class="nav-btn" data-cat="press-bn"></button>
+    <button class="nav-btn" data-cat="press-en"></button>
+    <button class="nav-btn" data-cat="online"></button>
+  </nav>
+
+  <div class="container">
+    <div class="controls">
+      <input id="searchInput" type="text" placeholder="কী-ওয়ার্ড, চ্যানেল বা পত্রিকা খুঁজুন..." style="flex:1; min-width:210px;" />
+      <input id="dateFilter" type="date" aria-label="Date Filter" />
+      <button class="action-btn" id="syncNowBtn" onclick="loadHotNews(true)">এখনই আপডেট করুন</button>
+      <div id="syncStatus" class="status-pill"></div>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-title">
+          <span id="draftTitle">হট নিউজ ড্রাফট কিউ (Human Rewrite)</span>
+          <div class="tabs">
+            <button class="tab-btn active" id="tabLatest" onclick="switchTab('latest', this)">সর্বশেষ</button>
+            <button class="tab-btn" id="tabPopular" onclick="switchTab('popular', this)">সর্বাধিক পঠিত</button>
+          </div>
+        </div>
+        <div id="draftQueue" class="draft-list"></div>
+      </section>
+
+      <section class="panel photocard-panel">
+        <h3 class="panel-title" id="photoTitle">অটো ফটোকার্ড জেনারেটর (The Inside Report BD)</h3>
+        <div style="display:grid; gap:8px;">
+          <input id="cardCatInput" type="text" value="বিশেষ অনুসন্ধান" />
+          <textarea id="cardHeadlineInput" rows="3">হুবহু কপি নয়—তথ্য ও যাচাইয়ের ভিত্তিতে মানুষের ভাষায় প্রতিবেদন</textarea>
+          <button class="action-btn" id="photoBtn" onclick="drawPhotocard()">ফটোকার্ড তৈরি ও ডাউনলোড</button>
+        </div>
+        <canvas id="photocardCanvas" width="800" height="450"></canvas>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h3 class="panel-title" id="dirTitle">গণমাধ্যম ডিরেক্টরি (দেশী ও আন্তর্জাতিক)</h3>
+      <div id="sourcesGrid" class="sources-grid"></div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>The Inside Report BD</strong><br/>
+        Website: <a href="https://theinsidereportbd.blogspot.com" target="_blank">theinsidereportbd.blogspot.com</a><br/>
+        Email: <a href="mailto:theinsidereportbd@gmail.com">theinsidereportbd@gmail.com</a>
+      </div>
+      <div>
+        YouTube: <a href="https://youtube.com/@TheInsideReportBD" target="_blank">youtube.com/@TheInsideReportBD</a><br/>
+        Facebook: <a href="https://facebook.com/share/1C5peTbe6e" target="_blank">facebook.com/share/1C5peTbe6e</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ONE_HOUR_MS = 60 * 60 * 1000;
+    let nextSyncAt = Date.now() + ONE_HOUR_MS;
+    let fontScale = 1;
+    let activeCat = "all";
+    let activeTab = "latest";
+    let lang = "bn";
+    let currentChannelIdx = 0;
+
+    const i18n = {
+      bn: {
+        slogan: "সত্য-ন্যায়-সচ্ছতা-জনস্বার্থ | TRUTH · JUSTICE · TRANSPARENCY · PUBLIC INTEREST",
+        headerTag: "Evidence-Based Investigative Reporting • Human-in-the-Loop Desk",
+        editorRole: "Founder & Editor-in-Chief",
+        tickerLabel: "⚡ ব্রেকিং টিক",
+        tickerDefault: "The Inside Report BD ডেস্ক: দেশী ও আন্তর্জাতিক গণমাধ্যমের হট নিউজ আইডিয়া প্রতি ১ ঘণ্টায় আপডেট হচ্ছে • হুবহু কপি নয়, মানুষের ভাষায় নতুনভাবে লিখে প্রকাশের নীতি • LED স্ক্রিন থেকে চ্যানেল বদলান •",
+        ledPrefix: "LED স্ক্রিন",
+        streamPlaceholder: "YouTube Live/Embed লিংক...",
+        applyStream: "স্ক্রিনে বসান",
+        openExternal: "বাইরে খুলুন",
+        searchPlaceholder: "কী-ওয়ার্ড, চ্যানেল বা পত্রিকা খুঁজুন...",
+        syncNow: "এখনই আপডেট করুন",
+        nextSync: "পরবর্তী অটো-আপডেট",
+        draftTitle: "হট নিউজ ড্রাফট কিউ (Human Rewrite)",
+        tabLatest: "সর্বশেষ",
+        tabPopular: "সর্বাধিক পঠিত",
+        photoTitle: "অটো ফটোকার্ড জেনারেটর (The Inside Report BD)",
+        photoBtn: "ফটোকার্ড তৈরি ও ডাউনলোড",
+        dirTitle: "গণমাধ্যম ডিরেক্টরি (দেশী ও আন্তর্জাতিক)",
+        watchLed: "LED-এ দেখুন",
+        websiteBtn: "Website",
+        copyLink: "লিংক কপি",
+        contrast: "কনট্রাস্ট",
+        print: "প্রিন্ট / PDF",
+        cats: {
+          all: "সব", national: "জাতীয়", politics: "রাজনীতি", intl: "আন্তর্জাতিক",
+          economy: "অর্থনীতি", sports: "খেলাধুলা", entertainment: "বিনোদন", tech: "প্রযুক্তি",
+          opinion: "মতামত", district: "জেলা-উপজেলা", "tv-news": "দেশী টিভি",
+          "press-bn": "বাংলা পত্রিকা", "press-en": "ইংরেজি পত্রিকা", online: "অনলাইন ও সংস্থা"
+        }
+      },
+      en: {
+        slogan: "TRUTH · JUSTICE · TRANSPARENCY · PUBLIC INTEREST",
+        headerTag: "Evidence-Based Investigative Reporting • Human-in-the-Loop Desk",
+        editorRole: "Founder & Editor-in-Chief",
+        tickerLabel: "⚡ BREAKING TICK",
+        tickerDefault: "The Inside Report BD Desk: Hot news ideas from domestic & global media auto-sync every hour • Human-first rewrite policy (no copy-paste) • Switch channels on the LED screen •",
+        ledPrefix: "LED Screen",
+        streamPlaceholder: "YouTube Live/Embed URL...",
+        applyStream: "Load Screen",
+        openExternal: "Open Outside",
+        searchPlaceholder: "Search keywords, TV channels, or newspapers...",
+        syncNow: "Sync Now",
+        nextSync: "Next Auto-Sync",
+        draftTitle: "Hot News Draft Queue (Human Rewrite)",
+        tabLatest: "Latest",
+        tabPopular: "Most Read",
+        photoTitle: "Auto Photocard Generator (The Inside Report BD)",
+        photoBtn: "Generate & Download Card",
+        dirTitle: "Media Directory (Bangladesh & International)",
+        watchLed: "Watch on LED",
+        websiteBtn: "Website",
+        copyLink: "Copy Link",
+        contrast: "Contrast",
+        print: "Print / PDF",
+        cats: {
+          all: "All", national: "National", politics: "Politics", intl: "International",
+          economy: "Economy", sports: "Sports", entertainment: "Entertainment", tech: "Tech",
+          opinion: "Opinion", district: "Districts", "tv-news": "BD TV",
+          "press-bn": "Bangla Press", "press-en": "English Press", online: "Online & Wire"
+        }
+      }
+    };
+
+    const sources = [
+      { name: "সময় টিভি (Somoy TV)", cat: "tv-news", url: "https://somoytelevision.com/", rss: "", embed: "", watch: "https://www.youtube.com/@somoytv" },
+      { name: "যমুনা টেলিভিশন (Jamuna TV)", cat: "tv-news", url: "https://www.jamuna.tv/", rss: "", embed: "", watch: "https://www.youtube.com/@JamunaTVbd" },
+      { name: "একাত্তর টিভি (Ekattor TV)", cat: "tv-news", url: "", rss: "", embed: "", watch: "https://www.youtube.com/@EkattorTV" },
+      { name: "ইন্ডিপেনডেন্ট টিভি (Independent TV)", cat: "tv-news", url: "", rss: "", embed: "", watch: "https://www.youtube.com/@IndependentTelevision" },
+      { name: "চ্যানেল ২৪ (Channel 24)", cat: "tv-news", url: "", rss: "", embed: "", watch: "https://www.youtube.com/@channel24youtube" },
+      { name: "ডিবিসি নিউজ (DBC News)", cat: "tv-news", url: "", rss: "", embed: "", watch: "https://www.youtube.com/@dbcnewsbd" },
+      { name: "নিউজ২৪ (News24)", cat: "tv-news", url: "", rss: "", embed: "", watch: "" },
+      { name: "এটিএন নিউজ (ATN News)", cat: "tv-news", url: "", rss: "", embed: "", watch: "" },
+      { name: "এখন টিভি (Ekhon TV)", cat: "economy", url: "", rss: "", embed: "", watch: "" },
+      { name: "বিটিভি (BTV)", cat: "national", url: "", rss: "", embed: "", watch: "" },
+      { name: "টি স্পোর্টস (T Sports)", cat: "sports", url: "", rss: "", embed: "", watch: "" },
+      { name: "প্রথম আলো (Prothom Alo)", cat: "press-bn", url: "https://www.prothomalo.com", rss: "", embed: "", watch: "" },
+      { name: "বাংলাদেশ প্রতিদিন (Bangladesh Pratidin)", cat: "press-bn", url: "", rss: "", embed: "", watch: "" },
+      { name: "কালের কণ্ঠ (Kaler Kantho)", cat: "press-bn", url: "", rss: "", embed: "", watch: "" },
+      { name: "যুগান্তর (Jugantor)", cat: "press-bn", url: "", rss: "", embed: "", watch: "" },
+      { name: "ইত্তেফাক (The Daily Ittefaq)", cat: "press-bn", url: "", rss: "", embed: "", watch: "" },
+      { name: "বণিক বার্তা (Bonik Barta)", cat: "economy", url: "", rss: "", embed: "", watch: "" },
+      { name: "দ্য ডেইলি স্টার (The Daily Star)", cat: "press-en", url: "https://www.thedailystar.net/", rss: "", embed: "", watch: "" },
+      { name: "ঢাকা ট্রিবিউন (Dhaka Tribune)", cat: "press-en", url: "", rss: "", embed: "", watch: "" },
+      { name: "দ্য বিজনেস স্ট্যান্ডার্ড (TBS)", cat: "economy", url: "", rss: "", embed: "", watch: "" },
+      { name: "বাসস (BSS)", cat: "online", url: "", rss: "", embed: "", watch: "" },
+      { name: "ইউএনবি (UNB)", cat: "online", url: "", rss: "", embed: "", watch: "" },
+      { name: "বিডিনিউজ২৪ (bdnews24.com)", cat: "online", url: "", rss: "", embed: "", watch: "" },
+      { name: "ঢাকা পোস্ট (Dhaka Post)", cat: "district", url: "", rss: "", embed: "", watch: "" },
+      { name: "বিবিসি নিউজ (BBC News)", cat: "intl", url: "", rss: "", embed: "", watch: "https://www.youtube.com/@BBCNews" },
+      { name: "সিএনএন (CNN)", cat: "intl", url: "", rss: "", embed: "", watch: "https://www.youtube.com/@CNN" },
+      { name: "আল জাজিরা (Al Jazeera)", cat: "intl", url: "", rss: "", embed: "", watch: "https://www.youtube.com/@AlJazeeraEnglish" },
+      { name: "রয়টার্স (Reuters)", cat: "intl", url: "", rss: "", embed: "", watch: "" },
+      { name: "এএফপি (AFP)", cat: "intl", url: "", rss: "", embed: "", watch: "" },
+      { name: "দ্য নিউ ইয়র্ক টাইমস (NYT)", cat: "intl", url: "", rss: "", embed: "", watch: "" }
+    ];
+
+    let draftItems = [
+      { title: "মানবিক পুনর্লিখন নীতি: মূল সোর্স থেকে আইডিয়া নিয়ে নিজস্ব ভাষায় প্রতিবেদন", titleEn: "Human Rewrite Policy: Original reporting from verified ideas, no copy-paste", source: "The Inside Report BD Desk", date: "2026-12-19", views: 420, url: "https://theinsidereportbd.blogspot.com" },
+      { title: "রাজশাহী ও সারাদেশের অনুসন্ধানী ড্রাফট যাচাইয়ের চেকলিস্ট", titleEn: "Investigative draft verification checklist for Rajshahi & nationwide desk", source: "Editorial Board", date: "2026-12-19", views: 310, url: "https://theinsidereportbd.blogspot.com" },
+      { title: "আন্তর্জাতিক ব্রেকিং মনিটরিং: RSS ফিড যুক্ত করে ১ ঘণ্টার সিঙ্ক চালু করুন", titleEn: "Global breaking monitor: Add RSS feeds for hourly draft sync", source: "News Hub", date: "2026-12-19", views: 540, url: "https://theinsidereportbd.blogspot.com" }
+    ];
+
+    const logoImg = new Image();
+    logoImg.src = "file_000000001aa08208a80c14999e35f1f4.jpg";
+
+    function setLang(nextLang) {
+      lang = nextLang;
+      document.documentElement.lang = nextLang;
+      document.getElementById("langBnBtn").classList.toggle("active", nextLang === "bn");
+      document.getElementById("langEnBtn").classList.toggle("active", nextLang === "en");
+
+      const t = i18n[nextLang];
+      document.getElementById("sloganText").textContent = t.slogan;
+      document.getElementById("headerTag").textContent = t.headerTag;
+      document.getElementById("editorRole").textContent = t.editorRole;
+      document.getElementById("tickerLabel").textContent = t.tickerLabel;
+      document.getElementById("customStreamInput").placeholder = t.streamPlaceholder;
+      document.getElementById("applyStreamBtn").textContent = t.applyStream;
+      document.getElementById("externalChannelLink").textContent = t.openExternal;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("syncNowBtn").textContent = t.syncNow;
+      document.getElementById("draftTitle").textContent = t.draftTitle;
+      document.getElementById("tabLatest").textContent = t.tabLatest;
+      document.getElementById("tabPopular").textContent = t.tabPopular;
+      document.getElementById("photoTitle").textContent = t.photoTitle;
+      document.getElementById("photoBtn").textContent = t.photoBtn;
+      document.getElementById("dirTitle").textContent = t.dirTitle;
+      document.getElementById("contrastBtn").textContent = t.contrast;
+      document.getElementById("printBtn").textContent = t.print;
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.textContent = t.cats[btn.dataset.cat] || btn.dataset.cat;
+      });
+
+      const track = document.getElementById("tickerTrack");
+      if (!track.dataset.live) {
+        track.textContent = `${t.tickerDefault} ${t.tickerDefault}`;
+      }
+
+      switchChannelByIndex(currentChannelIdx);
+      renderDrafts();
+      renderSources();
+      drawPhotocard(false);
+    }
+
+    function changeFont(delta) {
+      fontScale = Math.min(1.25, Math.max(0.85, fontScale + delta));
+      document.documentElement.style.setProperty("--font-scale", fontScale.toFixed(2));
+    }
+
+    function toEmbedUrl(raw) {
+      if (!raw) return "";
+      const url = raw.trim();
+      if (url.includes("youtube.com/embed/")) return url;
+      const watchMatch = url.match(/[?&]v=([^&]+)/);
+      if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}?autoplay=1`;
+      const shortMatch = url.match(/youtu\.be\/([^?&]+)/);
+      if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}?autoplay=1`;
+      return url;
+    }
+
+    function switchChannelByIndex(idx) {
+      currentChannelIdx = idx;
+      const s = sources[idx];
+      if (!s) return;
+      const t = i18n[lang];
+      document.getElementById("channelSelect").value = idx;
+      document.getElementById("activeChannelTitle").textContent = `${t.ledPrefix}: ${s.name}`;
+      document.getElementById("externalChannelLink").href = s.watch || s.url || "#";
+      const screen = document.getElementById("ledScreen");
+      const embedUrl = toEmbedUrl(s.embed);
+      if (embedUrl) {
+        screen.innerHTML = `<iframe src="${embedUrl}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        screen.innerHTML = `<div class="led-placeholder"><strong>${s.name}</strong></div>`;
+      }
+    }
+
+    function applyCustomStream() {
+      const idx = Number(document.getElementById("channelSelect").value || 0);
+      const val = document.getElementById("customStreamInput").value.trim();
+      if (!val) return;
+      sources[idx].embed = val;
+      switchChannelByIndex(idx);
+    }
+
+    function renderDrafts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const dateVal = document.getElementById("dateFilter").value;
+      const t = i18n[lang];
+      let list = draftItems.filter(d =>
+        (!q || d.title.toLowerCase().includes(q) || (d.titleEn || "").toLowerCase().includes(q) || d.source.toLowerCase().includes(q)) &&
+        (!dateVal || d.date === dateVal)
+      );
+      if (activeTab === "popular") list = [...list].sort((a, b) => b.views - a.views);
+
+      const box = document.getElementById("draftQueue");
+      if (!list.length) {
+        box.innerHTML = `<div class="draft-card">${lang === "bn" ? "এই ফিল্টারে কোনো ড্রাফট আইডিয়া নেই।" : "No draft ideas match this filter."}</div>`;
+        return;
+      }
+      box.innerHTML = list.map(d => {
+        const headline = lang === "en" && d.titleEn ? d.titleEn : d.title;
+        const encU = encodeURIComponent(d.url);
+        const encT = encodeURIComponent(headline);
+        return `
+          <div class="draft-card">
+            <div class="badge">${d.source} • ${d.date} • ${d.views} views</div><br/>
+            <a href="${d.url}" target="_blank" rel="noopener">${headline}</a>
+            <div class="share-row">
+              <button class="mini-btn" onclick="copyText('${d.url}')">${t.copyLink}</button>
+              <a class="mini-btn" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=${encU}">Facebook</a>
+              <a class="mini-btn" target="_blank" href="https://wa.me/?text=${encT}%20${encU}">WhatsApp</a>
+              <a class="mini-btn" target="_blank" href="https://twitter.com/intent/tweet?text=${encT}&url=${encU}">X</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyText(txt) { navigator.clipboard?.writeText(txt); }
+
+    function switchTab(tab, btn) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderDrafts();
+    }
+
+    function renderSources() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const t = i18n[lang];
+      const catLabels = t.cats;
+      const filtered = sources
+        .map((s, idx) => ({ s, idx }))
+        .filter(({ s }) => (activeCat === "all" || s.cat === activeCat || (activeCat === "opinion" && s.cat === "online")) && s.name.toLowerCase().includes(q));
+      document.getElementById("sourcesGrid").innerHTML = filtered.map(({ s, idx }) => `
+        <div class="source-card">
+          <div><div class="badge">${catLabels[s.cat] || s.cat}</div><div><strong>${s.name}</strong></div></div>
+          <div class="share-row">
+            <button class="mini-btn" onclick="switchChannelByIndex(${idx})">${t.watchLed}</button>
+            ${s.url ? `<a class="mini-btn" href="${s.url}" target="_blank" rel="noopener">${t.websiteBtn}</a>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function loadHotNews(resetTimer = false) {
+      if (resetTimer) nextSyncAt = Date.now() + ONE_HOUR_MS;
+      const active = sources.filter(s => s.rss);
+      if (!active.length) {
+        renderDrafts();
+        return;
+      }
+      const fetched = [];
+      for (const s of active) {
+        try {
+          const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(s.rss)}&_=${Date.now()}`);
+          const d = await r.json();
+          (d.items || []).slice(0, 3).forEach((item, i) => {
+            fetched.push({
+              title: item.title,
+              titleEn: item.title,
+              source: s.name,
+              date: (item.pubDate || "").slice(0, 10) || new Date().toISOString().slice(0, 10),
+              views: 100 + i * 35,
+              url: item.link
+            });
+          });
+        } catch {}
+      }
+      if (fetched.length) {
+        draftItems = fetched;
+        const ticker = fetched.map(x => `${x.source}: ${x.title}`).join(" • ");
+        const track = document.getElementById("tickerTrack");
+        track.dataset.live = "1";
+        track.textContent = `${ticker} • ${ticker}`;
+      }
+      renderDrafts();
+    }
+
+    function drawPhotocard(download = true) {
+      const canvas = document.getElementById("photocardCanvas");
+      const ctx = canvas.getContext("2d");
+      const cat = document.getElementById("cardCatInput").value.trim() || "The Inside Report BD";
+      const headline = document.getElementById("cardHeadlineInput").value.trim() || "The Inside Report BD";
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#0f264f");
+      grad.addColorStop(1, "#050e1f");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+
+      ctx.fillStyle = "#d4af37";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText(`The Inside Report BD  |  ${cat}`, 46, 72);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 36px sans-serif";
+      const words = headline.split(" ");
+      let line = "", y = 155;
+      for (const w of words) {
+        const test = line + w + " ";
+        if (ctx.measureText(test).width > canvas.width - 96) {
+          ctx.fillText(line.trim(), 46, y);
+          line = w + " ";
+          y += 52;
+        } else line = test;
+      }
+      if (line.trim()) ctx.fillText(line.trim(), 46, y);
+
+      if (logoImg.complete) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(canvas.width - 134, canvas.height - 124, 76, 76, 12);
+        ctx.clip();
+        ctx.drawImage(logoImg, canvas.width - 134, canvas.height - 124, 76, 76);
+        ctx.restore();
+      }
+
+      ctx.fillStyle = "#f3d576";
+      ctx.font = "16px sans-serif";
+      ctx.fillText("সত্য-ন্যায়-সচ্ছতা-জনস্বার্থ  •  theinsidereportbd.blogspot.com", 46, canvas.height - 44);
+
+      if (download) {
+        const link = document.createElement("a");
+        link.download = "The-Inside-Report-BD-Photocard.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      }
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderSources();
+      });
+    });
+
+    setInterval(() => {
+      const rem = Math.max(0, nextSyncAt - Date.now());
+      const mins = String(Math.floor(rem / 60000)).padStart(2, "0");
+      const secs = String(Math.floor((rem % 60000) / 1000)).padStart(2, "0");
+      document.getElementById("syncStatus").textContent = `${i18n[lang].nextSync}: ${mins}:${secs}`;
+      if (rem === 0) {
+        nextSyncAt = Date.now() + ONE_HOUR_MS;
+        loadHotNews(false);
+      }
+    }, 1000);
+
+    document.getElementById("searchInput").addEventListener("input", () => { renderSources(); renderDrafts(); });
+    document.getElementById("dateFilter").addEventListener("change", renderDrafts);
+
+    const sel = document.getElementById("channelSelect");
+    sel.innerHTML = sources.map((s, i) => `<option value="${i}">${s.name}</option>`).join("");
+    sel.addEventListener("change", (e) => switchChannelByIndex(Number(e.target.value)));
+
+    logoImg.onload = () => drawPhotocard(false);
+    setLang("bn");
+    loadHotNews(false);
+  </script>
+</body>
+</html>

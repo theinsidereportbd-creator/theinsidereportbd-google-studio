@@ -1,0 +1,8 @@
+{
+  "name": "The Inside Report BD",
+  "description": "Independent investigative news hub, Daily Edition digital newspaper, TIR Media Studio (thumbnails, posters, audio noise check, video posters), LED YouTube switcher, and automatic Blogger sync.\n",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
